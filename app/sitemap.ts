@@ -1,24 +1,41 @@
-import type { MetadataRoute } from 'next'
- 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+
+import type { MetadataRoute } from "next";
+import { getCachedAllProjects } from "@/lib/actions/project.actions";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const BASE_URL = "https://fact.rw";
+
+  const result = await getCachedAllProjects({
+    query: "",
+    category: "",
+    page: 1,
+    limit: 1000,
+  });
+
+  const staticPages: MetadataRoute.Sitemap = [
     {
-      url: 'https://fact.rw',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
+      url: `${BASE_URL}/`,
       priority: 1,
     },
     {
-      url: 'https://fact.rw/about-us',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: `${BASE_URL}/about-us`,
       priority: 0.8,
     },
     {
-      url: 'https://fact.rw/contact-us',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.5,
+      url: `${BASE_URL}/projects`,
+      priority: 0.9,
     },
-  ]
+    {
+      url: `${BASE_URL}/contact-us`,
+      priority: 0.6,
+    },
+  ];
+
+  const projectPages: MetadataRoute.Sitemap = (
+    result?.projects ?? []
+  ).map((project: { slug: string }) => ({
+    url: `${BASE_URL}/projects/${project.slug}`,
+  }));
+
+  return [...staticPages, ...projectPages];
 }

@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Send, User, MessageSquare } from 'lucide-react';
 import Image from 'next/image';
 import SocialsLinks from '@/components/SocialsLinks';
 
+
 interface FormData {
   name: string;
   email: string;
@@ -92,6 +93,7 @@ const ContactForm: React.FC = () => {
 
             {/* Middle Column - Contact Form */}
             <div className="lg:col-span-2">
+              
               {/* Header for Form */}
               <div className="text-center mb-8">
                 <h1 className="text-2xl md:text-3xl font-bold mb-4 bg-gradient-to-r from-black to-gray-600 bg-clip-text text-transparent">
@@ -99,6 +101,7 @@ const ContactForm: React.FC = () => {
 Get in touch
                 </h1>
                 
+                <ContactForm/>
               </div>
               
               <div className="bg-gray-50 rounded-2xl p-8 text-black shadow-2xl h-full">

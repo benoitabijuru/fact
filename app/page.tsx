@@ -7,6 +7,29 @@ import { SearchParamProps } from "@/types";
 import { Suspense } from "react";
 
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Architecture & Construction Company in Rwanda",
+
+  description:
+    "FACT Ltd is an architecture and construction company based in Kigali, Rwanda. We study, design and construct affordable luxury residential, social and commercial buildings.",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    type: "website",
+    url: "https://www.fact.rw/",
+    title: "FACT Ltd | Architecture & Construction in Rwanda",
+    description:
+      "We study, design and construct affordable luxury residential, social and commercial buildings across Rwanda.",
+    images: ["/assets/og-image.jpg"],
+  },
+};
+
+
 
 export default async function Home({ searchParams }: SearchParamProps) {
 
