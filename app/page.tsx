@@ -82,7 +82,7 @@ export default async function Home({ searchParams }: SearchParamProps) {
 // Loading component that matches your design
 function ProjectsLoading() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12">
+    <div className="max-w-7xl mx-auto px-4 py-11">
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
         {Array.from({ length: 6 }).map((_, i) => (
           <li key={i} className="animate-pulse">
