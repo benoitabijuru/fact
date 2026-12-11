@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Play, Pause, Image, FileText, ArrowLeft } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, Pause, FileText, ArrowLeft } from 'lucide-react';
 import { IProject } from '@/lib/database/models/project.model';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface ProjectDetailViewProps {
   project: IProject;
@@ -264,10 +265,11 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({ project, allProje
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <img
+                <Image
                   src={project.cover_image}
                   alt={project.project_name}
-                  className="w-full h-full object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </motion.div>
             )}
@@ -283,12 +285,14 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({ project, allProje
                 onTouchEnd={handleTouchEnd}
               >
                 {project.project_photos && project.project_photos.length > 0 ? (
-                  <img
-                    src={project.project_photos[currentSlideIndex]?.url}
-                    alt={project.project_photos[currentSlideIndex]?.alt_text}
-                    className="w-full h-full object-cover"
+                  <Image
+                    src={project.project_photos[currentSlideIndex]?.url ?? "/images/placeholder.jpg"}
+                    alt={project.project_photos[currentSlideIndex]?.alt_text ?? project.project_name ?? "Project image"}
+                    className="object-cover"
+                    width={768}
+                    height={300}
                   />
-                ) : (
+                                  ) : (
                   <div className="text-white text-center">
                     <p className="text-lg">No photos available</p>
                   </div>
@@ -304,11 +308,17 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({ project, allProje
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
               >
-                {project.project_diagrams && project.project_diagrams.length > 0 ? (
-                  <img
-                    src={project.project_diagrams[currentSlideIndex]?.url}
-                    alt={project.project_diagrams[currentSlideIndex]?.alt_text}
+                {project.project_diagrams && project.project_diagrams.length > 0 &&
+                project.project_diagrams[currentSlideIndex]?.url ? (
+                  <Image
+                    src={project.project_diagrams[currentSlideIndex].url}
+                    alt={
+                      project.project_diagrams[currentSlideIndex].alt_text ||
+                      `${project.project_name} - Project diagram`
+                    }
                     className="w-full h-full object-cover"
+                    width={768}
+                    height={500}
                   />
                 ) : (
                   <div className="text-white text-center">
@@ -401,7 +411,7 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({ project, allProje
                     : 'bg-gray-100 text-black hover:bg-gray-200'
                 }`}
               >
-                <Image className="w-4 h-4" />
+                
                 <span>Photos</span>
               </button>
               

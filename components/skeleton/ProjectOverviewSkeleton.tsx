@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ChevronLeft, ChevronRight, ArrowLeft, FileText, Image } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowLeft, FileText } from 'lucide-react';
 
 const ProjectDetailViewSkeleton: React.FC = () => {
   return (
@@ -45,7 +45,7 @@ const ProjectDetailViewSkeleton: React.FC = () => {
                 <div className="h-4 w-16 bg-gray-300 rounded animate-pulse" />
               </div>
               <div className="flex items-center space-x-2 px-4 py-3 rounded-lg bg-gray-200 animate-pulse">
-                <Image className="w-4 h-4 text-gray-400" />
+             
                 <div className="h-4 w-16 bg-gray-300 rounded animate-pulse" />
               </div>
               <div className="flex items-center space-x-2 px-4 py-3 rounded-lg bg-gray-200 animate-pulse">
