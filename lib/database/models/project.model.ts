@@ -1,4 +1,4 @@
-import { Document, model, models, Schema } from "mongoose";
+import { Document, model, models, Schema, Types } from "mongoose";
 
 // Interface for project photos
 export interface IProjectPhoto {
@@ -19,7 +19,7 @@ export interface IProjectDiagram {
 
 // Main project interface
 export interface IProject extends Document {
-  _id: string;
+  _id: Types.ObjectId;
   project_name: string;
   cover_image: string;
   project_description: string;
