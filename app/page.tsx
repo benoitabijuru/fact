@@ -10,10 +10,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Architecture & Construction Company in Rwanda",
+  title: "FACT Ltd:Architecture & Construction Company in Rwanda",
 
   description:
-    "FACT Ltd is an architecture and construction company based in Kigali, Rwanda. We study, design and construct affordable luxury residential, social and commercial buildings.",
+    "FACT Ltd is an architecture and construction company based in Kigali, Rwanda. FACT Ltd study, design and construct affordable luxury residential, social and commercial buildings.",
 
   alternates: {
     canonical: "/",
