@@ -1,8 +1,8 @@
 
-// import Collection from "@/components/Collection";
-// import { getAllCategories } from "@/lib/actions/category.actions";
-// import {  getCachedAllProjects } from "@/lib/actions/project.actions";
-// import { SearchParamProps } from "@/types";
+import Collection from "@/components/Collection";
+import { getAllCategories } from "@/lib/actions/category.actions";
+import {  getCachedAllProjects } from "@/lib/actions/project.actions";
+import { SearchParamProps } from "@/types";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
@@ -69,28 +69,26 @@ export const metadata: Metadata = {
 
 
 
-export default async function Home(
-  // { searchParams }: SearchParamProps
-) {
+export default async function Home({ searchParams }: SearchParamProps) {
 
-  // const { query, category, page } = await searchParams;
+  const { query, category, page } = await searchParams;
   
-  // const searchText = (query as string) || '';
-  // const categoryText = (category as string) || '';
-  // const currentPage = parseInt((page as string) || '1', 10);
+  const searchText = (query as string) || '';
+  const categoryText = (category as string) || '';
+  const currentPage = parseInt((page as string) || '1', 10);
 
 // Validate page number
-  // const validatedPage = Math.max(1, currentPage);
+  const validatedPage = Math.max(1, currentPage);
   // Parallel fetch 
-  // const [projects] = await Promise.all([
-  //   getCachedAllProjects({
-  //     query:searchText,
-  //     category:categoryText,
-  //     page:validatedPage,
-  //     limit:12
-  //   }),
-  //   getAllCategories()
-  // ]);
+  const [projects] = await Promise.all([
+    getCachedAllProjects({
+      query:searchText,
+      category:categoryText,
+      page:validatedPage,
+      limit:12
+    }),
+    getAllCategories()
+  ]);
 
   
 
@@ -103,7 +101,7 @@ export default async function Home(
 </div>
      
       <Suspense fallback={<ProjectsLoading/>}>
-      {/* <Collection
+      <Collection
         data={projects?.projects || []}
         emptyTitle="Projects not found"
         emptyStateSubtext="Come back later"
@@ -113,7 +111,7 @@ export default async function Home(
         hasPrev={projects?.hasPrev}
         totalCount={projects?.totalCount}
 
-      /> */}
+      />
     </Suspense>
     </div>
   );

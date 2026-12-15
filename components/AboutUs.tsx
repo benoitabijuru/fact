@@ -5,7 +5,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import VideoCard from "./VideoCard";
+
 
 const AboutUsPage = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -221,7 +221,7 @@ const AboutUsPage = () => {
             className="relative max-w-5xl mx-auto"
             variants={scaleIn}
           >
-            <VideoCard />
+           
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-opacity-10 rounded-lg transition-all duration-500 pointer-events-none"
