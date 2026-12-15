@@ -10,7 +10,48 @@ export const metadata: Metadata = {
   title: "About FACT Ltd | Architecture & Construction Company in Rwanda",
 
   description:
-    "Learn about FACT Ltd, a Rwanda-based architecture and construction company evolved from Architectural Studio. Discover our expertise in architectural design, project planning, residential and commercial construction, interior design, and construction management.",
+    "Learn about FACT Ltd, a Rwanda-based architecture and construction company evolved from Architectural Studio. Discover our expertise in architectural design, project planning, residential and commercial construction, interior design, building engineering, and construction management in Kigali and across Rwanda.",
+
+  keywords: [
+    "FACT Ltd",
+    "FACT Rwanda",
+    "About FACT Ltd",
+    "FACT Ltd Kigali",
+    "FACT Ltd Rwanda",
+    "architecture company in Rwanda",
+    "construction company in Rwanda",
+    "architecture company in Kigali",
+    "construction company in Kigali",
+    "architectural firms in Rwanda",
+    "architectural firms in Kigali",
+    "architects in Rwanda",
+    "architects in Kigali",
+    "building contractors in Rwanda",
+    "building contractors in Kigali",
+    "architectural design Rwanda",
+    "architectural design Kigali",
+    "building design Rwanda",
+    "building engineering Rwanda",
+    "residential construction Rwanda",
+    "commercial construction Rwanda",
+    "residential architecture Rwanda",
+    "commercial architecture Rwanda",
+    "interior design Rwanda",
+    "interior design Kigali",
+    "construction management Rwanda",
+    "construction project management Rwanda",
+    "project planning and development Rwanda",
+    "property development Rwanda",
+    "real estate development Rwanda",
+    "affordable luxury construction Rwanda",
+    "luxury home construction Rwanda",
+    "building design and construction Rwanda",
+    "architecture and engineering services Rwanda",
+    "professional construction services Rwanda",
+    "sustainable architecture Rwanda",
+    "modern architecture Rwanda",
+    "construction and architectural services East Africa",
+  ],
 
   alternates: {
     canonical: "https://www.fact.rw/about-us",
@@ -54,7 +95,6 @@ export const metadata: Metadata = {
     },
   },
 };
-
 
 const page = () => {
   

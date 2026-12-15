@@ -1,31 +1,69 @@
 
-import CategoryFilter from "@/components/CategoryFilter";
 import Collection from "@/components/Collection";
 import { getAllCategories } from "@/lib/actions/category.actions";
 import {  getCachedAllProjects } from "@/lib/actions/project.actions";
 import { SearchParamProps } from "@/types";
 import { Suspense } from "react";
-
-
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FACT Ltd:Architecture & Construction Company in Rwanda",
+  title:
+    "FACT Ltd | Architecture & Construction Company in Kigali, Rwanda",
 
   description:
-    "FACT Ltd is an architecture and construction company based in Kigali, Rwanda. FACT Ltd study, design and construct affordable luxury residential, social and commercial buildings.",
+    "FACT Ltd is an architecture and construction company in Rwanda, specializing in architectural design, building construction, affordable luxury homes, residential, commercial and social developments in Kigali and across Rwanda.",
 
   alternates: {
-    canonical: "/",
+    canonical: "https://www.fact.rw/",
   },
+
+  keywords: [
+    "FACT Ltd",
+    "FACT Rwanda",
+    "architecture company in Rwanda",
+    "construction company in Rwanda",
+    "construction company in Kigali",
+    "architecture company in Kigali",
+    "architects in Rwanda",
+    "architects in Kigali",
+    "building contractors in Rwanda",
+    "building contractors in Kigali",
+    "house construction in Rwanda",
+    "house construction in Kigali",
+    "residential construction Rwanda",
+    "commercial construction Rwanda",
+    "architectural design Rwanda",
+    "building design Kigali",
+    "affordable luxury homes Rwanda",
+    "real estate development Rwanda",
+    "construction services Rwanda",
+    "building design and construction Rwanda",
+  ],
 
   openGraph: {
     type: "website",
     url: "https://www.fact.rw/",
+    siteName: "FACT Ltd",
+    title:
+      "FACT Ltd | Architecture, Design & Construction in Rwanda",
+    description:
+      "Discover FACT Ltd, an architecture and construction company delivering architectural design, affordable luxury homes and residential, commercial and social developments across Rwanda.",
+    images: [
+      {
+        url: "https://www.fact.rw/assets/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "FACT Ltd - Architecture and Construction Company in Rwanda",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
     title: "FACT Ltd | Architecture & Construction in Rwanda",
     description:
-      "We study, design and construct affordable luxury residential, social and commercial buildings across Rwanda.",
-    images: ["/assets/og-image.jpg"],
+      "Architectural design, building construction and affordable luxury developments in Kigali and across Rwanda.",
+    images: ["https://www.fact.rw/assets/og-image.jpg"],
   },
 };
 
@@ -59,7 +97,7 @@ export default async function Home({ searchParams }: SearchParamProps) {
   return (
     <div className="min-h-screen bg-white">
       <div className="flex justify-end w-full pr-52  pt-5 z-10">
-  <CategoryFilter />
+  
 </div>
      
       <Suspense fallback={<ProjectsLoading/>}>
