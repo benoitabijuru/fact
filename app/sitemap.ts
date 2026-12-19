@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE_URL}/` },
     { url: `${BASE_URL}/about-us` },
-    { url: `${BASE_URL}/projects` },
+    { url: `${BASE_URL}/projects/[slug]` },
     { url: `${BASE_URL}/contact-us` },
   ];
 }
