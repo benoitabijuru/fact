@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "FACT Ltd | Architecture & Construction Company in Kigali, Rwanda",
 
   description:
-    "FACT Ltd is an architecture and construction company in Rwanda, specializing in architectural design, building construction, affordable luxury homes, residential, commercial and social developments in Kigali and across Rwanda.",
+    "FACT Ltd is an architecture and construction company in Kigali, Rwanda, specializing in architectural design, building construction, affordable luxury homes, residential, commercial and social developments in Kigali and across Rwanda.",
 
   alternates: {
     canonical: "https://www.fact.rw/",

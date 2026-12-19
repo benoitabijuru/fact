@@ -1,7 +1,7 @@
 
 import AboutUsPage from '@/components/AboutUs'
 import { Metadata } from 'next';
-import React from 'react'
+
 
 
 
