@@ -95,7 +95,7 @@ export default async function Home({ searchParams }: SearchParamProps) {
   
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black text-white">
       <div className="flex justify-end w-full pr-52  pt-5 z-10">
   
 </div>

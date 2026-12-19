@@ -266,6 +266,8 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({ project, allProje
                 transition={{ duration: 0.5 }}
               >
                 <Image
+                  fill
+                  
                   src={project.cover_image}
                   alt={project.project_name}
                   sizes="(max-width: 768px) 100vw, 50vw"

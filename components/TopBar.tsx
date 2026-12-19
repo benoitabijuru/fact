@@ -12,7 +12,7 @@ const TopBar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200">
+    <header className="sticky top-0 z-50 bg-black text-white shadow-sm border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -33,20 +33,20 @@ const TopBar = () => {
             <div className="ml-10 flex items-baseline space-x-8">
               <Link
                 href="/about-us"
-                className="text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors"
+                className="text-white hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors"
               >
                 About
               </Link>
               <Link
                 href="/"
-                className="text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors"
+                className="text-white hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors"
               >
                 Project
               </Link>
               
               <Link
                 href="/contact-us"
-                className="text-gray-700 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors"
+                className="text-white hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors"
               >
                 Contact Us
               </Link>

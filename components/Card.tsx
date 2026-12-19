@@ -10,68 +10,81 @@ type CardProps = {
   index?: number;
 };
 
-const Card = ({ project, index = 0 }: CardProps) => {
-  return (
-    <motion.div
-      className="group cursor-pointer"
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+const Detail = ({
+  label,
+  children,
+  capitalize = false,
+}: {
+  label: string;
+  children: React.ReactNode;
+  capitalize?: boolean;
+}) => (
+  <div>
+    <dt className="text-xs text-neutral-500 mb-0.5">{label}</dt>
+    <dd
+      className={`text-sm md:text-base text-neutral-200 ${
+        capitalize ? "capitalize" : ""
+      }`}
     >
-      <div className="flex flex-col md:flex-row gap-1 md:gap-2 bg-white overflow-hidden duration-300 space-x-6">
-        
+      {children}
+    </dd>
+  </div>
+);
+
+const Card = ({ project, index = 0 }: CardProps) => {
+  const href = `/projects/${project.slug}`;
+
+  return (
+    <motion.article
+      className="group bg-black border-b border-white/10 py-8 md:py-10"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay: Math.min(index, 3) * 0.1 }}
+    >
+      <div className="flex flex-col md:flex-row gap-6 md:gap-10 md:items-stretch">
         {/* LEFT CONTENT */}
-        <div className="flex flex-col justify-center w-full md:w-2/5">
-          <Link href={`/projects/${project.slug}`}>
-            {/* Project Name (always visible) */}
-            <h3 className="text-lg md:text-xl font-bold text-black mb-2 group-hover:text-gray-600 transition-colors">
+        <div className="flex flex-col justify-center w-full md:w-2/5 order-2 md:order-1">
+          <Link
+            href={href}
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm"
+          >
+            <h3 className="text-xl md:text-3xl font-semibold tracking-tight text-white mb-1 transition-colors duration-300 group-hover:text-neutral-400">
               {project.project_name}
             </h3>
           </Link>
 
-          {/* Details - hidden on small devices */}
-          <div className="hidden md:block">
-            <div className="space-y-2 mb-4">
-              <p className="font-bold">Location</p>
-              <p className="text-gray-600 text-sm md:text-base">
-                {project.location}
-              </p>
-              <p className="text-black font-bold pt-2 text-sm md:text-base">
-                {project.year}
-              </p>
-            </div>
+          {/* Year stays visible on mobile */}
+          <p className="text-sm text-neutral-500 md:hidden">{project.year}</p>
 
-            <div className="mb-4 space-y-2">
-              <p className="font-bold">Category</p>
-              <p className="text-gray-600 text-sm md:text-base">
-                {project.category.name}
-              </p>
-              <p className="font-bold">Client</p>
-              <p className="text-gray-600 text-sm md:text-base">
-                {project.client_name}
-              </p>
-              <p className="font-bold">Status</p>
-              <p className="text-gray-600 text-sm md:text-base capitalize">
-                {project.status}
-              </p>
-            </div>
-          </div>
+          {/* Details hidden on small screens */}
+          <dl className="hidden md:grid grid-cols-2 gap-x-6 gap-y-5 mt-8 pt-6 border-t border-white/10">
+            <Detail label="Location">{project.location}</Detail>
+            <Detail label="Year">
+              <span className="font-semibold text-white">{project.year}</span>
+            </Detail>
+            <Detail label="Category">{project.category?.name}</Detail>
+            <Detail label="Client">{project.client_name}</Detail>
+            <Detail label="Status" capitalize>
+              {project.status}
+            </Detail>
+          </dl>
         </div>
 
         {/* RIGHT IMAGE */}
-        <div className="relative overflow-hidden w-full md:w-1/2 lg:w-2/5 bg-black">
-          <Link href={`/projects/${project.slug}`}>
+        <div className="relative overflow-hidden w-full md:w-3/5 bg-neutral-900 order-1 md:order-2">
+          <Link href={href} aria-label={`View ${project.project_name}`}>
             <motion.img
               src={project.cover_image}
               alt={project.project_name}
-              className="w-full h-64 md:h-full object-cover"
-              whileHover={{ scale: 1.05 }}
+              className="w-full h-64 md:h-full md:min-h-80 object-cover brightness-90 transition-[filter] duration-500 group-hover:brightness-100"
+              whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.6 }}
             />
           </Link>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
