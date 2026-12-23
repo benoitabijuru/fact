@@ -28,7 +28,7 @@ const Contact: React.FC = () => {
             Love to hear from you
           </h1>
           <p className="text-gray-600 text-lg max-w-md mb-10">
-            Have a question or an idea? Email or call us, or follow along and
+            Have a project or an idea? Email or call us, or follow along and
             say hello on our socials.
           </p>
 

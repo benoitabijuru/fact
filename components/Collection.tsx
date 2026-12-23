@@ -41,7 +41,7 @@ const Collection = ({
     xl:mx-40   /* extra large screens */">
               {data.map((project, index) => {
                 return (
-                  <li key={project.slug} className="text-white bg-black">
+                  <li key={project.slug} className="">
                     <Card project={project} index={index} />
                   </li>
                 );

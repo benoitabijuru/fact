@@ -99,6 +99,17 @@ export default async function Home({ searchParams }: SearchParamProps) {
       <div className="flex justify-end w-full pr-52  pt-5 z-10">
   
 </div>
+    <section
+    aria-label="About FACT Ltd"
+    className="max-w-7xl mx-auto px-4 pt-3 pb-2"
+  >
+    <p className="text-[10px] sm:text-xs leading-relaxed text-black font-normal">
+      FACT Ltd is an architecture and construction company based in
+      Kigali, Rwanda, specializing in the study, architectural design
+      and construction of affordable luxury residential, social and
+      commercial building projects across Rwanda.
+    </p>
+  </section>
      
       <Suspense fallback={<ProjectsLoading/>}>
       <Collection
